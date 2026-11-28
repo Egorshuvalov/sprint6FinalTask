@@ -14,7 +14,7 @@ import (
 
 func MainHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		http.NotFound(w, r)
 		return
 	}
 	data, err := os.ReadFile("index.html")
