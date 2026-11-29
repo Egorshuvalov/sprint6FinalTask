@@ -53,7 +53,7 @@ func UploadHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	outFile := time.Now().UTC().Format("02012006_150405") + filepath.Ext(handler.Filename)
-	if err := os.WriteFile(outFile, []byte(converted), 0644); err != nil {
+	if err := os.WriteFile(outFile, []byte(converted), 0755); err != nil {
 		http.Error(w, fmt.Sprintf("error writing file: %v", err), http.StatusInternalServerError)
 		return
 	}
